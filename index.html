@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPlan - Your Ultimate Travel Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-plane"></i>
+                <span>TravelPlan</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" id="nav-dashboard" class="nav-link">Dashboard</a>
+                <a href="#" id="nav-trips" class="nav-link">My Trips</a>
+                <a href="#" id="nav-notifications" class="nav-link">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </a>
+                <div class="nav-user" id="navUser">
+                    <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    <span class="user-name">User</span>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="#" id="nav-profile">Profile</a>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        <!-- Landing Page -->
+        <section id="landing" class="screen active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Plan Your Perfect Journey</h1>
+                    <p>Organize trips, manage checklists, and collaborate with friends - all in one place</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn--primary btn--lg" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+                        <button class="btn btn--outline btn--lg" id="signUpBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Sign Up Free
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-globe-americas hero-icon"></i>
+                </div>
+            </div>
+
+            <div class="featured-trips">
+                <div class="container">
+                    <h2>Featured Destinations</h2>
+                    <div class="trips-grid">
+                        <div class="trip-card featured">
+                            <div class="trip-card-header">
+                                <h3>Tokyo Adventure</h3>
+                                <span class="trip-duration">7 days</span>
+                            </div>
+                            <div class="trip-card-body">
+                                <p>Explore the vibrant culture and cuisine of Tokyo</p>
+                                <div class="trip-meta">
+                                    <span class="trip-date">Dec 15-22, 2025</span>
+                                    <span class="trip-budget">$3,500</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trip-card featured">
+                            <div class="trip-card-header">
+                                <h3>European Backpacking</h3>
+                                <span class="trip-duration">14 days</span>
+                            </div>
+                            <div class="trip-card-body">
+                                <p>Multi-city European adventure through Paris, Rome &amp; Barcelona</p>
+                                <div class="trip-meta">
+                                    <span class="trip-date">Nov 1-15, 2025</span>
+                                    <span class="trip-budget">$2,800</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Signup Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="authTitle">Welcome Back</h2>
+                    <button class="modal-close" id="closeAuthModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="authForm">
+                        <div class="auth-tabs">
+                            <button type="button" class="auth-tab active" id="loginTab">Login</button>
+                            <button type="button" class="auth-tab" id="signupTab">Sign Up</button>
+                        </div>
+                        
+                        <div class="form-group" id="nameGroup" style="display: none;">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full-width" id="authSubmit">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                        
+                        <div class="auth-switch-links">
+                            <p id="loginSwitchText" style="text-align: center; margin-top: 16px; color: var(--color-text-secondary);">
+                                Don't have an account? 
+                                <a href="#" id="switchToSignup" style="color: var(--color-primary); font-weight: 500;">Sign up here</a>
+                            </p>
+                            <p id="signupSwitchText" style="text-align: center; margin-top: 16px; color: var(--color-text-secondary); display: none;">
+                                Already have an account? 
+                                <a href="#" id="switchToLogin" style="color: var(--color-primary); font-weight: 500;">Login here</a>
+                            </p>
+                        </div>
+                        
+                        <div class="auth-divider">
+                            <span>or</span>
+                        </div>
+                        
+                        <button type="button" class="btn btn--outline btn--full-width google-login" onclick="alert('Google login would be implemented here')">
+                            <i class="fab fa-google"></i>
+                            Continue with Google
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard" class="screen">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Welcome back, <span id="userName">User</span>!</h1>
+                    <p>Here's what's coming up for your travels</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="upcomingTripsCount">2</h3>
+                            <p>Upcoming Trips</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedChecklistItems">12</h3>
+                            <p>Items Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="collaborationsCount">3</h3>
+                            <p>Collaborations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Upcoming Trips</h2>
+                            <button class="btn btn--primary" id="newTripBtn">
+                                <i class="fas fa-plus"></i>
+                                New Trip
+                            </button>
+                        </div>
+                        <div class="trips-container" id="upcomingTrips">
+                            <!-- Trip cards will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        <div class="activity-feed" id="activityFeed">
+                            <!-- Activity items will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trip Creation/Edit Modal -->
+        <div id="tripModal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2 id="tripModalTitle">Create New Trip</h2>
+                    <button class="modal-close" id="closeTripModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="tripForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Trip Title</label>
+                                <input type="text" class="form-control" id="tripTitle" placeholder="Enter trip title" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Destination</label>
+                                <input type="text" class="form-control" id="tripDestination" placeholder="Where are you going?" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="tripStartDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="tripEndDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Budget ($)</label>
+                                <input type="number" class="form-control" id="tripBudget" placeholder="0" min="0">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="tripDescription" rows="3" placeholder="Describe your trip..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Activities &amp; Notes</label>
+                            <textarea class="form-control" id="tripActivities" rows="4" placeholder="List planned activities, notes, or special requirements..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn--outline" id="cancelTripBtn">Cancel</button>
+                            <button type="submit" class="btn btn--primary" id="saveTripBtn">
+                                <i class="fas fa-save"></i>
+                                Save Trip
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trip Details View -->
+        <section id="tripDetails" class="screen">
+            <div class="container">
+                <div class="trip-details-header">
+                    <button class="btn btn--outline" id="backToDashboard">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </button>
+                    <div class="trip-details-actions">
+                        <button class="btn btn--outline" id="editTripBtn">
+                            <i class="fas fa-edit"></i>
+                            Edit Trip
+                        </button>
+                        <button class="btn btn--outline" id="shareTripBtn">
+                            <i class="fas fa-share"></i>
+                            Share
+                        </button>
+                    </div>
+                </div>
+
+                <div class="trip-details-content">
+                    <div class="trip-info-section">
+                        <h1 id="tripDetailsTitle">Tokyo Adventure</h1>
+                        <div class="trip-details-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="tripDetailsDestination">Tokyo, Japan</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                <span id="tripDetailsDates">Dec 15-22, 2025</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span id="tripDetailsBudget">$3,500</span>
+                            </div>
+                        </div>
+                        <p id="tripDetailsDescription">Explore the vibrant culture and cuisine of Tokyo</p>
+                    </div>
+
+                    <div class="trip-tabs">
+                        <button class="trip-tab active" data-tab="itinerary">Itinerary</button>
+                        <button class="trip-tab" data-tab="checklist">Checklist</button>
+                        <button class="trip-tab" data-tab="collaboration">Collaborators</button>
+                    </div>
+
+                    <div class="trip-tab-content">
+                        <!-- Itinerary Tab -->
+                        <div id="itineraryTab" class="tab-pane active">
+                            <div class="itinerary-header">
+                                <h3>Day-by-Day Itinerary</h3>
+                                <button class="btn btn--primary" id="addItineraryBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Activity
+                                </button>
+                            </div>
+                            <div class="itinerary-timeline" id="itineraryTimeline">
+                                <!-- Itinerary items will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Checklist Tab -->
+                        <div id="checklistTab" class="tab-pane">
+                            <div class="checklist-header">
+                                <h3>Trip Checklist</h3>
+                                <button class="btn btn--primary" id="addChecklistItemBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Item
+                                </button>
+                            </div>
+                            <div class="checklist-categories">
+                                <div class="checklist-category">
+                                    <h4>Packing</h4>
+                                    <div class="checklist-items" id="packingChecklist">
+                                        <!-- Checklist items will be generated dynamically -->
+                                    </div>
+                                </div>
+                                <div class="checklist-category">
+                                    <h4>Activities &amp; Bookings</h4>
+                                    <div class="checklist-items" id="activitiesChecklist">
+                                        <!-- Checklist items will be generated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collaboration Tab -->
+                        <div id="collaborationTab" class="tab-pane">
+                            <div class="collaboration-header">
+                                <h3>Trip Collaborators</h3>
+                                <button class="btn btn--primary" id="inviteCollaboratorBtn">
+                                    <i class="fas fa-user-plus"></i>
+                                    Invite Collaborator
+                                </button>
+                            </div>
+                            <div class="collaborators-list" id="collaboratorsList">
+                                <!-- Collaborators will be generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Screen -->
+        <section id="notifications" class="screen">
+            <div class="container">
+                <div class="notifications-header">
+                    <h1>Notifications</h1>
+                    <button class="btn btn--outline" id="markAllReadBtn">
+                        <i class="fas fa-check-double"></i>
+                        Mark All Read
+                    </button>
+                </div>
+                <div class="notifications-list" id="notificationsList">
+                    <!-- Notifications will be generated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Screen -->
+        <section id="profile" class="screen">
+            <div class="container">
+                <div class="profile-header">
+                    <h1>Profile Settings</h1>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3>Account Information</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="profileName" value="Alex Johnson">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="profileEmail" value="alex@example.com">
+                            </div>
+                            <button type="submit" class="btn btn--primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-plane loading-icon"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="addItemTitle">Add Item</h2>
+                <button class="modal-close" id="closeAddItemModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label class="form-label" id="itemInputLabel">Item Name</label>
+                        <input type="text" class="form-control" id="itemInput" placeholder="Enter item name" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--outline" id="cancelItemBtn">Cancel</button>
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-plus"></i>
+                            Add Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invite Collaborator Modal -->
+    <div id="inviteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invite Collaborator</h2>
+                <button class="modal-close" id="closeInviteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="inviteForm">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="collaboratorEmail" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Permission Level</label>
+                        <select class="form-control" id="collaboratorPermission">
+                            <option value="view">View Only</option>
+                            <option value="edit">Can Edit</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--outline" id="cancelInviteBtn">Cancel</button>
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Invitation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
